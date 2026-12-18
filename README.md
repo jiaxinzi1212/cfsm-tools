@@ -15,6 +15,17 @@ CFSM Agent 与网络质量测试部署工具。
 curl -fsSL https://raw.githubusercontent.com/jiaxinzi1212/cfsm-tools/main/cfsm-quality-deploy.sh | bash
 ```
 
+也可以通过参数直接选择，适合不支持管道交互输入的 SSH 终端：
+
+- 正常服务器（NQ + TQ）：在命令末尾加 `bash -s -- 2`
+- NAT 服务器（IPQuality）：在命令末尾加 `bash -s -- 1`
+
+例如：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jiaxinzi1212/cfsm-tools/main/cfsm-quality-deploy.sh | bash -s -- 2
+```
+
 菜单选项：
 
 - `1`：NAT 服务器，安装 NQ IPQuality。
