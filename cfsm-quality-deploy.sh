@@ -167,7 +167,8 @@ main() {
   echo "2) 正常服务器：NQ + TQ"
   echo "0) 退出"
   printf '\n请选择服务器类型 [0-2]: '
-  read -r choice
+  [[ -r /dev/tty ]] || die "未检测到交互式终端。请在 SSH 终端中运行此命令。"
+  read -r choice </dev/tty
 
   case "$choice" in
     1) install_nat ;;
