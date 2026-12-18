@@ -23,7 +23,7 @@ curl -fsSL https://raw.githubusercontent.com/jiaxinzi1212/cfsm-tools/main/cfsm-q
 例如：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/jiaxinzi1212/cfsm-tools/main/cfsm-quality-deploy.sh | bash -s -- 2
+curl -fsSL "https://raw.githubusercontent.com/jiaxinzi1212/cfsm-tools/main/cfsm-quality-deploy.sh?v=2" | CFSM_SERVER_TYPE=2 bash
 ```
 
 菜单选项：
