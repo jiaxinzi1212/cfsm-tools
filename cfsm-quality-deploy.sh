@@ -154,8 +154,49 @@ install_standard() {
   bash "$tq_inst"
 
   show_timers
-  log "NQ + TQ 部署完成"
-  echo "提示：本脚本不额外立即运行 NQ/TQ 测试；测试运行策略由安装器及其现有配置决定。"
+
+  log "立即执行一次 NQ 测试"
+  local test_failed=0
+  local rc=0
+  if [[ -x "$RUNNER" ]]; then
+    if "$RUNNER"; then
+      echo "[OK] NQ 立即测试命令执行完成"
+    else
+      rc=$?
+      echo "[ERROR] NQ 立即测试执行失败，退出码：$rc"
+      test_failed=1
+    fi
+  else
+    echo "[ERROR] NQ 执行文件不存在或不可执行：$RUNNER"
+    test_failed=1
+  fi
+
+  log "立即执行一次 TQ 测试"
+  local tq_runner="/usr/local/bin/cfsm-tcpquality"
+  if [[ -x "$tq_runner" ]]; then
+    if HOME=/root "$tq_runner"; then
+      echo "[OK] TQ 立即测试命令执行完成"
+    else
+      rc=$?
+      echo "[ERROR] TQ 立即测试执行失败，退出码：$rc"
+      test_failed=1
+    fi
+  else
+    echo "[ERROR] TQ 执行文件不存在或不可执行：$tq_runner"
+    test_failed=1
+  fi
+
+  log "NQ 测试日志（最后 80 行）"
+  tail -n 80 /var/log/cfsm-nodequality.log 2>/dev/null || true
+  log "TQ 测试日志（最后 80 行）"
+  tail -n 80 /var/log/cfsm-tcpquality.log 2>/dev/null || true
+
+  if [[ "$test_failed" -eq 0 ]]; then
+    log "NQ + TQ 部署及立即测试命令均已执行完成"
+  else
+    log "部署流程已完成，但至少一项立即测试命令失败；请检查上方日志"
+    return 1
+  fi
 }
 
 main() {
