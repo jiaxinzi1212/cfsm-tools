@@ -6,7 +6,7 @@ CFSM Agent 与网络质量测试部署工具。
 
 1. 先在 CF 后台为新服务器生成专属 CFSM Agent 安装命令。
 2. SSH 登录目标服务器，以 root 执行 CFSM Agent 安装命令。
-3. 确认 Agent 已生成配置文件 `/root/.cf-probe/config.conf`。
+3. 确认 Agent 已生成配置文件 `/etc/config/cf-probe/config.conf`（root/system 安装）或 `~/.cf-probe/config.conf`（普通用户安装）。
 4. 执行下面的一键部署命令，选择服务器类型。
 
 ## 一键部署
