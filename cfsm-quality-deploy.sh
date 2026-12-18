@@ -166,9 +166,10 @@ main() {
   echo "1) NAT 服务器：NQ IPQuality"
   echo "2) 正常服务器：NQ + TQ"
   echo "0) 退出"
-  if [[ "${1:-}" =~ ^[012]$ ]]; then
-    choice="$1"
-    printf '\n已通过命令参数选择服务器类型：%s\n' "$choice"
+  local requested_type="${CFSM_SERVER_TYPE:-${1:-}}"
+  if [[ "$requested_type" =~ ^[012]$ ]]; then
+    choice="$requested_type"
+    printf '\n已通过参数选择服务器类型：%s\n' "$choice"
   else
     printf '\n请选择服务器类型 [0-2]（也可在命令末尾添加 2 直接选择正常服务器）: '
     [[ -r /dev/tty ]] || die "无法读取终端输入。请使用：curl -fsSL https://raw.githubusercontent.com/jiaxinzi1212/cfsm-tools/main/cfsm-quality-deploy.sh | bash -s -- 2"
