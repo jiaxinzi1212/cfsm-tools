@@ -48,7 +48,7 @@ install_deps() {
 
 find_probe_config() {
   local f
-  for f in /root/.cf-probe/config.conf "$HOME/.cf-probe/config.conf"; do
+  for f in /etc/config/cf-probe/config.conf /root/.cf-probe/config.conf "$HOME/.cf-probe/config.conf"; do
     if [[ -s "$f" ]]; then
       printf '%s\n' "$f"
       return 0
@@ -60,7 +60,7 @@ find_probe_config() {
 check_probe() {
   local cfg
   cfg="$(find_probe_config || true)"
-  [[ -n "$cfg" ]] || die "未找到 CFSM Agent 配置：/root/.cf-probe/config.conf。请先在 CF 后台生成并执行该机器的 Agent 安装指令，再运行本脚本。"
+  [[ -n "$cfg" ]] || die "未找到 CFSM Agent 配置。已检查 /etc/config/cf-probe/config.conf 和 /root/.cf-probe/config.conf。请检查 CFSM Agent 安装配置路径。"
   printf '[OK] 找到 CFSM Agent 配置：%s\n' "$cfg"
   if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
     if systemctl is-active --quiet cf-probe; then
