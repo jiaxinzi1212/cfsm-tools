@@ -166,9 +166,14 @@ main() {
   echo "1) NAT 服务器：NQ IPQuality"
   echo "2) 正常服务器：NQ + TQ"
   echo "0) 退出"
-  printf '\n请选择服务器类型 [0-2]: '
-  [[ -r /dev/tty ]] || die "未检测到交互式终端。请在 SSH 终端中运行此命令。"
-  read -r choice </dev/tty
+  if [[ "${1:-}" =~ ^[012]$ ]]; then
+    choice="$1"
+    printf '\n已通过命令参数选择服务器类型：%s\n' "$choice"
+  else
+    printf '\n请选择服务器类型 [0-2]（也可在命令末尾添加 2 直接选择正常服务器）: '
+    [[ -r /dev/tty ]] || die "无法读取终端输入。请使用：curl -fsSL https://raw.githubusercontent.com/jiaxinzi1212/cfsm-tools/main/cfsm-quality-deploy.sh | bash -s -- 2"
+    read -r choice </dev/tty || die "读取终端输入失败。请使用：curl -fsSL https://raw.githubusercontent.com/jiaxinzi1212/cfsm-tools/main/cfsm-quality-deploy.sh | bash -s -- 2"
+  fi
 
   case "$choice" in
     1) install_nat ;;
